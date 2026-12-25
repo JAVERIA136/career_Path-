@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerPath | Your personalized career roadmap</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top site-nav">
+    <div class="container">
+      <a class="navbar-brand" href="#home"><i class="bi bi-signpost-split-fill"></i>CareerPath</a>
+
+      <!-- HANGING BULB: hangs from the navbar, right of the logo -->
+      <div class="bulb-slot">
+        <div class="bulb-wrap">
+          <div class="cord"></div>
+          <button id="bulb" class="bulb" aria-label="Toggle dark mode"><i class="bi bi-lightbulb-fill"></i></button>
+        </div>
+      </div>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Toggle menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#scan">Scan</a></li>
+          <li class="nav-item"><a class="nav-link" href="#workspace">Workspace</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item"><button id="accountBtn" class="btn btn-ghost btn-sm ms-lg-2 mt-2 mt-lg-0" data-bs-toggle="modal" data-bs-target="#authModal">Account</button></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a class="btn btn-coral btn-sm" href="#workspace">Start now</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <header class="hero" id="home">
+      <!-- FLOATING HERO ICONS (decoration) -->
+      <i class="fi bi bi-mortarboard d-none d-md-grid" style="top:18%;left:7%"></i>
+      <i class="fi bi bi-code-slash d-none d-md-grid" style="top:64%;left:5%;animation-delay:-1s"></i>
+      <i class="fi bi bi-book d-none d-lg-grid" style="top:80%;left:20%;animation-delay:-2s"></i>
+      <i class="fi bi bi-puzzle d-none d-lg-grid" style="top:8%;left:24%;animation-delay:-3s"></i>
+      <i class="fi bi bi-rocket-takeoff d-none d-md-grid" style="top:16%;left:88%;animation-delay:-1.5s"></i>
+      <i class="fi bi bi-trophy d-none d-md-grid" style="top:60%;left:91%;animation-delay:-2.5s"></i>
+      <i class="fi bi bi-lightning-charge d-none d-lg-grid" style="top:82%;left:76%"></i>
+      <i class="fi bi bi-graph-up-arrow d-none d-lg-grid" style="top:8%;left:72%;animation-delay:-3.5s"></i>
+      <div class="container text-center">
+        <span class="pill"><i class="bi bi-compass"></i> Personalized career roadmaps</span>
+        <h1 class="mt-3">Know exactly what to learn <span>next</span>.</h1>
+        <p class="lead mx-auto mt-3">Pick a career, mark what you know, and see your skill gap as a trail, a dashboard, a skill tree or a board.</p>
+        <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center mt-4">
+          <a href="#workspace" class="btn btn-coral btn-lg">Build my roadmap</a>
+          <a href="#about" class="btn btn-ghost btn-lg">How it works</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="text-center mb-4"><span class="eyebrow">About</span><h2>From "where do I start?" to a plan</h2></div>
+        <div class="row row-cols-1 row-cols-md-3 g-4 about-row">
+          <div class="col"><div class="card feature h-100"><div class="card-body"><div class="icon-box"><i class="bi bi-bullseye"></i></div><h3 class="h5">Find the gap</h3><p class="mb-0">Compares your skills with what your career needs.</p></div></div></div>
+          <div class="col"><div class="card feature h-100"><div class="card-body"><div class="icon-box"><i class="bi bi-map"></i></div><h3 class="h5">Get a roadmap</h3><p class="mb-0">Turns missing skills into ordered steps and a project idea.</p></div></div></div>
+          <div class="col"><div class="card feature h-100"><div class="card-body"><div class="icon-box"><i class="bi bi-graph-up-arrow"></i></div><h3 class="h5">Track progress</h3><p class="mb-0">Every view shares one progress, saved in your browser.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCAN: certificate / degree scanner -->
+    <section class="section" id="scan">
+      <div class="container">
+        <div class="text-center mb-4">
+          <span class="eyebrow">Scan</span>
+          <h2>Scan your certificate or degree</h2>
+          <p class="mx-auto" style="max-width:640px">Upload a photo, PDF or text file. CareerPath reads it in your browser, finds your education level and skills, then builds a roadmap with a <b>degree path</b> and a <b>non-degree path</b>. Nothing leaves your computer.</p>
+        </div>
+        <div class="panel mx-auto">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label for="scanGoal" class="form-label fw-semibold">1. Career goal</label>
+              <select id="scanGoal" class="form-select"></select>
+            </div>
+            <div class="col-12 col-md-6">
+              <label for="docFile" class="form-label fw-semibold">2. Upload certificate or degree</label>
+              <input id="docFile" type="file" class="form-control" accept="image/*,.pdf,.txt">
+            </div>
+            <div class="col-12">
+              <label for="docText" class="form-label fw-semibold">Or paste the text from your document</label>
+              <textarea id="docText" rows="3" class="form-control" placeholder="Example: Bachelor of Science in Computer Science. Skills: Python, SQL, HTML"></textarea>
+            </div>
+            <div class="col-12">
+              <button id="scanBtn" class="btn btn-coral px-4"><i class="bi bi-upc-scan"></i> Scan and build roadmap</button>
+              <span id="scanMsg" class="ms-2 small"></span>
+            </div>
+          </div>
+          <div id="scanResult" class="d-none mt-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE: five views, one shared state -->
+    <section class="section section-cream" id="workspace">
+      <div class="container">
+        <div class="text-center mb-4"><span class="eyebrow">Workspace</span><h2>Your career workspace</h2></div>
+
+        <div class="panel mx-auto">
+          <div class="row g-3 align-items-end mb-3">
+            <div class="col-12 col-md-5">
+              <label for="career" class="form-label fw-semibold">Career goal</label>
+              <select id="career" class="form-select"></select>
+            </div>
+            <div class="col-12 col-md-7 small text-muted">Click any skill to move it: <b>to learn</b> → <b>learning</b> → <b>done</b>. All five views update together.</div>
+          </div>
+
+          <ul class="nav nav-pills flex-wrap gap-2 mb-4" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#v-trail"><i class="bi bi-signpost-2"></i> Trail</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#v-dash"><i class="bi bi-speedometer2"></i> Dashboard</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#v-tree"><i class="bi bi-diagram-3"></i> Skill tree</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#v-chat"><i class="bi bi-chat-dots"></i> Guided chat</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#v-board"><i class="bi bi-kanban"></i> Board</button></li>
+          </ul>
+
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="v-trail"></div>
+            <div class="tab-pane fade" id="v-dash"></div>
+            <div class="tab-pane fade" id="v-tree"></div>
+            <div class="tab-pane fade" id="v-chat"></div>
+            <div class="tab-pane fade" id="v-board"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="text-center mb-4"><span class="eyebrow">Contact</span><h2>Questions? Write to us</h2></div>
+        <form id="contactForm" class="panel mx-auto">
+          <div class="mb-3"><label for="name" class="form-label">Name</label><input id="name" class="form-control" required></div>
+          <div class="mb-3"><label for="email" class="form-label">Email</label><input id="email" type="email" class="form-control" required></div>
+          <div class="mb-3"><label for="msg" class="form-label">Message</label><textarea id="msg" rows="4" class="form-control" required></textarea></div>
+          <button type="submit" class="btn btn-coral px-4">Send message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-5"><a class="footer-brand" href="#home"><i class="bi bi-signpost-split-fill"></i>CareerPath</a><p class="mt-2 mb-0">Personalized career roadmaps for students.</p></div>
+        <div class="col-6 col-md-3"><h6>Quick links</h6><ul class="list-unstyled"><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#scan">Scan</a></li><li><a href="#workspace">Workspace</a></li><li><a href="#contact">Contact</a></li></ul></div>
+        <div class="col-6 col-md-4"><h6>Follow us</h6><div class="social"><a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a><a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a></div></div>
+      </div>
+      <hr>
+      <p class="small text-center mb-0">&copy; 2026 CareerPath. All rights reserved.</p>
+    </div>
+  </footer>
+
+
+
+  <!-- ACCOUNT POPUP (Part 2) -->
+<div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content auth-modal">
+      <div class="modal-header">
+        <h5 class="modal-title" id="authTitle">Save your progress</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="authForm" class="modal-body">
+        <p class="small text-muted">Create an account to keep your progress on any device. The progress you have already made in this browser is saved too.</p>
+        <div class="mb-3 d-none" id="nameRow">
+          <label for="authName" class="form-label">Name</label>
+          <input id="authName" class="form-control" autocomplete="name">
+        </div>
+        <div class="mb-3">
+          <label for="authEmail" class="form-label">Email</label>
+          <input id="authEmail" type="email" class="form-control" required autocomplete="email">
+        </div>
+        <div class="mb-3">
+          <label for="authPassword" class="form-label">Password (at least 8 characters)</label>
+          <input id="authPassword" type="password" class="form-control" required minlength="8" autocomplete="current-password">
+        </div>
+        <div id="authError" class="alert alert-danger d-none"></div>
+        <div class="d-flex gap-2 flex-wrap">
+          <button type="submit" class="btn btn-coral">Log in</button>
+          <button type="button" id="registerBtn" class="btn btn-coral">Create account</button>        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- OCR (reads text from images) and PDF text reader -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
