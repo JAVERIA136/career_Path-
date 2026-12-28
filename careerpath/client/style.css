@@ -115,6 +115,10 @@ body, .panel, .feature, .section-cream, .stat, .bubble, .col-box, .card-s, .node
 
 /* 14. HANGING BULB */
 .bulb-slot { position: relative; align-self: flex-start; width: 44px; margin: -8px auto 0 18px; }
+/* On phones, keep the bulb at the left, next to the logo */
+@media (max-width: 991.98px) {
+  .bulb-slot { margin: -8px 0 0 12px; }
+}
 .bulb-wrap { position: absolute; top: 0; left: 0; z-index: 1100; display: flex; flex-direction: column; align-items: center; transform-origin: top center; animation: swing 4s ease-in-out infinite; }
 .bulb-wrap:hover { animation-play-state: paused; }
 .cord { width: 2px; height: 64px; background: var(--sun); transition: height .15s; }
