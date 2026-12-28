@@ -250,8 +250,8 @@ $("scanBtn").addEventListener("click", async () => {
 
 
 // 11. LOAD CAREERS FROM THE API
-const API = "http://localhost:3000/api";   // change this when the API goes live
-
+//const// API = "http://localhost:3000/api";   // change this when the API goes live
+const API = "https://career-path-lmtc.onrender.com/api";
 async function loadCareers() {
   try {
     const res = await fetch(API + "/careers");
