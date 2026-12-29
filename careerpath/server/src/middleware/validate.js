@@ -11,3 +11,4 @@ module.exports = schema => (req, res, next) => {
   req.body = value;   // the cleaned data (trimmed, unknown fields removed)
   next();
 };
+
